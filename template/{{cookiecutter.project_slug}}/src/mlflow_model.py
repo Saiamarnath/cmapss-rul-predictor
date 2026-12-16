@@ -1,7 +1,10 @@
-"""MLflow pyfunc wrapper, logged by path from train.py ("models from code")."""
+"""MLflow pyfunc wrapper.
+
+Pass an instance of the class to log_model, not this file's path: MLflow stores that path as is, and
+a model logged on Windows then fails to load in the Linux container.
+"""
 
 import mlflow.pyfunc
-from mlflow.models import set_model
 
 from src.model import BaselineModel
 
@@ -13,6 +16,3 @@ class Wrapper(mlflow.pyfunc.PythonModel):
 
     def predict(self, context, model_input, params=None):
         return self.model.predict(model_input)
-
-
-set_model(Wrapper())

@@ -24,6 +24,7 @@ from src.data import (
     make_windows,
     split_by_engine,
 )
+from src.mlflow_model import RULPyfunc
 from src.model import MS_TCT_Condition, PipelineConfig, TorchRULModel
 
 MODEL_NAME = "ada-rul"
@@ -115,7 +116,7 @@ def main() -> None:
             model.save(model_dir)
             info = mlflow.pyfunc.log_model(
                 name="model",
-                python_model="src/mlflow_model.py",
+                python_model=RULPyfunc(),
                 artifacts={"model_dir": model_dir},
                 signature=SIGNATURE,
                 input_example=x_val[:1],

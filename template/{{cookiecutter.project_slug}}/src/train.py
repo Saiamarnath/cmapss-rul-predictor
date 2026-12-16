@@ -7,6 +7,7 @@ import numpy as np
 from mlflow.models import infer_signature
 
 from src.data import load_data, split_by_group
+from src.mlflow_model import Wrapper
 from src.model import BaselineModel
 
 MODEL_NAME = "{{ cookiecutter.model_name }}"
@@ -28,7 +29,7 @@ def main() -> None:
         model.save(model_dir)
         info = mlflow.pyfunc.log_model(
             name="model",
-            python_model="src/mlflow_model.py",
+            python_model=Wrapper(),
             artifacts={"model_dir": model_dir},
             signature=infer_signature(x[val], pred),
             pip_requirements="requirements-serve.txt",
