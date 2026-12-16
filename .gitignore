@@ -24,3 +24,14 @@ build/
 
 # Streamlit cache
 .streamlit/secrets.toml
+
+# CMAPSS raw data, MLflow state, tool caches
+/data/
+/mlflow-data/
+mlruns/
+mlartifacts/
+.pytest_cache/
+.ruff_cache/
+
+# real secrets never go in git; k8s/secret.yaml holds placeholders only
+k8s/secret.local.yaml

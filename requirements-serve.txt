@@ -1,0 +1,11 @@
+# What the API container needs. mlflow-skinny = the MLflow client without the server and UI.
+--extra-index-url https://download.pytorch.org/whl/cpu
+mlflow-skinny==3.18.1
+torch==2.9.1+cpu
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.6.1
+fastapi==0.168.1
+uvicorn==0.58.0
+pydantic==2.14.4
+prometheus-client==0.27.0

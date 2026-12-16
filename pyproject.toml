@@ -1,0 +1,12 @@
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+# app.py is the original Streamlit UI, left as it was; the template folder holds Jinja.
+extend-exclude = ["app.py", "*.ipynb", "template"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
