@@ -1,0 +1,6 @@
+# Allow-list: ignore everything, then add only what the Dockerfile copies.
+# New files (data, .venv, secrets) can't slip into the image by accident.
+*
+!requirements-serve.txt
+!src/
+**/__pycache__
