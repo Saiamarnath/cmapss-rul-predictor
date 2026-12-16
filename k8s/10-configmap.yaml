@@ -9,3 +9,5 @@ data:
   MODEL_URI: models:/ada-rul@champion
   # How a pod in kind on Docker Desktop reaches the MLflow server running on the laptop.
   MLFLOW_TRACKING_URI: http://host.docker.internal:5000
+  # Fail within seconds with a clear error if MLflow is down, instead of retrying for minutes.
+  MLFLOW_HTTP_REQUEST_MAX_RETRIES: "3"
