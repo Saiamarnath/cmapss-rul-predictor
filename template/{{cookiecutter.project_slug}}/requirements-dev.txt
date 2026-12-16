@@ -1,0 +1,6 @@
+# Laptop and CI: serving + full MLflow + test tools.
+-r requirements-serve.txt
+mlflow==3.18.1
+pytest==9.0.2
+httpx==0.28.1
+ruff==0.15.0

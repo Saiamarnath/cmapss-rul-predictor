@@ -1,0 +1,11 @@
+# Non-secret settings. Pods read env vars only at start: after a change, run
+# kubectl -n {{ cookiecutter.namespace }} rollout restart deployment/{{ cookiecutter.project_slug }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ cookiecutter.project_slug }}-config
+  namespace: {{ cookiecutter.namespace }}
+data:
+  MODEL_URI: models:/{{ cookiecutter.model_name }}@champion
+  # How a pod in kind on Docker Desktop reaches the MLflow server running on the laptop.
+  MLFLOW_TRACKING_URI: http://host.docker.internal:5000

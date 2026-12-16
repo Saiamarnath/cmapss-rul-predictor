@@ -1,0 +1,6 @@
+{
+  "project_slug": "my-model",
+  "model_name": "{{ cookiecutter.project_slug }}",
+  "namespace": "{{ cookiecutter.project_slug }}",
+  "n_features": "4"
+}
