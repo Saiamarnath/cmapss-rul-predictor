@@ -1,6 +1,6 @@
 """Send one real FD001 test engine to the API and compare with its true RUL.
 
-Example: python scripts/sample_request.py --data-dir data --engine 20
+Example: python scripts/sample_request.py --data-dir data --engine 1
 """
 
 import argparse
@@ -15,7 +15,7 @@ from src.data import last_windows, load_cmapss  # noqa: E402
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--data-dir", default="data")
-parser.add_argument("--engine", type=int, default=20)
+parser.add_argument("--engine", type=int, default=1)
 parser.add_argument("--url", default="http://localhost:8000")
 args = parser.parse_args()
 

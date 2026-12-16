@@ -106,6 +106,15 @@ at 100. Many papers cap at 125, so don't compare these numbers with theirs direc
 
 ## 4. Gate
 
+The gate compares accuracy only. First check that the challenger loads in the serving image (build
+it as in step 6), because a model can score well and still fail to load there:
+
+```powershell
+docker run --rm -e MLFLOW_TRACKING_URI=http://host.docker.internal:5000 ada-ops:0.1.0 python -c "import mlflow.pyfunc as p; p.load_model('models:/ada-rul@challenger'); print('loads OK')"
+```
+
+Then compare and promote:
+
 ```powershell
 python -m src.gate
 ```
@@ -124,7 +133,7 @@ uvicorn src.serve:app --port 8000
 In a second terminal:
 
 ```powershell
-python scripts/sample_request.py --data-dir data --engine 20
+python scripts/sample_request.py --data-dir data --engine 1
 curl.exe http://localhost:8000/health
 curl.exe http://localhost:8000/metrics
 ```
@@ -162,6 +171,9 @@ Use it:
 ```powershell
 kubectl -n ada port-forward svc/ada-api 8000:80
 ```
+
+Port-forward stays tied to one pod, so start it again after every rollout. Creating the cluster also
+switches kubectl to the `kind-ada` context; `kubectl config use-context <name>` switches back.
 
 **Release a new model** (same image): train, gate, then restart so pods load the new champion.
 
@@ -238,8 +250,8 @@ Install it outside this project's virtual environment so the pinned versions sta
 ## Known limits
 
 - Validation data picks the champion, so `val_rmse` is slightly optimistic. Judge by the test metrics.
-- The gate checks accuracy, not whether the model loads in the image. If it doesn't, the rollout
-  stalls and the old pods keep serving; a load test before promotion would catch it earlier.
+- The load check in step 4 is manual; the gate doesn't enforce it. If a model that can't load is
+  promoted, the rollout stalls and the old pods keep serving.
 - The wrapper is stored with the model, but imports `src/` from the image. A change to
   `src/model.py` or `src/data.py` needs a new image as well as a new model.
 - A pod can't start while MLflow is down. Running pods are unaffected.
