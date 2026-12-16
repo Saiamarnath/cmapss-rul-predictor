@@ -1,0 +1,11 @@
+# One-node cluster. Not in k8s/ because this is read by kind, not by kubectl.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.36.1
+    kubeadmConfigPatches:
+      - |
+        kind: KubeletConfiguration
+        # Docker Desktop on this WSL2 setup uses cgroup v1, which kubelet now refuses by default.
+        failCgroupV1: false

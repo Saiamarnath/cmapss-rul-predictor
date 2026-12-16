@@ -1,0 +1,11 @@
+# Non-secret settings. Pods read env vars only at start: after a change, run
+# kubectl -n ada rollout restart deployment/ada-api
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ada-config
+  namespace: ada
+data:
+  MODEL_URI: models:/ada-rul@champion
+  # How a pod in kind on Docker Desktop reaches the MLflow server running on the laptop.
+  MLFLOW_TRACKING_URI: http://host.docker.internal:5000
